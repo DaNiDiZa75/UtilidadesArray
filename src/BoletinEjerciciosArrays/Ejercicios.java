@@ -111,7 +111,7 @@ public class Ejercicios {
         System.out.printf("%-16s %-10s %s%n","PRODUCTO","PRECIO","STOCK");
         System.out.println("-".repeat(34));
         for(int i =0; i<producto.length;i++){
-            System.out.printf("%-16s %-10s %s%n",producto[i],precios[i],stock[i]);
+            System.out.printf("%-16s %6.2f € %8d%n", producto[i], precios[i], stock[i]);
         }
 
         
