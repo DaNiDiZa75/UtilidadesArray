@@ -7,6 +7,14 @@ import java.util.Scanner;
 
 public class Ejercicios {
     public static void main(String[] args) {
+
+        //1.1
+        //ejercicio1_1();
+
+        //1.2
+        ejercicio1_2();
+
+        //ejercicio
         //2.5
         //ejercicio2_5();
 
@@ -37,7 +45,7 @@ public class Ejercicios {
         //ejercicio4_5();
 
         //4.6
-        ejercicio4_6();
+        //ejercicio4_6();
         //4.7
         //ejercicio4_7();
 
@@ -45,6 +53,26 @@ public class Ejercicios {
         //ejercicio5_5();
         //5.6
         //ejercicio5_6();
+    }
+    //Ejercicio 1.1
+    public static void ejercicio1_1(){
+
+        int[] lista = new int[11];
+        for(int i = 1; i<lista.length;i++){
+            lista[i] = i;
+            System.out.print(lista[i]+",");
+        }
+    }
+
+    //Ejercicio 1.2
+    public static void ejercicio1_2(){
+        Scanner sc = new  Scanner(System.in);
+        int[] lista = new int[6];
+        for(int i = 0; i<lista.length;i++){
+            System.out.println("Introduzca el numero "+ i+":");
+            int n = sc.nextInt();
+            lista[i]
+        }
     }
     //Ejercicio 2.5
     public static void ejercicio2_5(){
