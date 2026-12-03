@@ -71,7 +71,7 @@ public class Ejercicios {
         for(int i = 0; i<lista.length;i++){
             System.out.println("Introduzca el numero "+ i+":");
             int n = sc.nextInt();
-            lista[i]
+            
         }
     }
     //Ejercicio 2.5
