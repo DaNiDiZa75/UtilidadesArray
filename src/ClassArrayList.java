@@ -1,5 +1,6 @@
 import java.util.ArrayList;
 
+
 public class ClassArrayList {
     public static void main(String[] args) {
         String[] alumnos = new String[3];
@@ -114,5 +115,8 @@ public class ClassArrayList {
                 System.out.println(notas.get(i));
             }
         }
+
+
+        
     }
 }
