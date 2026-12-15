@@ -17,7 +17,10 @@ public class RepasoExamen {
         //ejercicio4_4();
 
         //4.5
-        ejercicio4_5();
+        //ejercicio4_5();
+
+        //4.6
+        ejercicio4_6();
     }
 
     //Ejercicio 4.1 BURBUJA PASO A PASO
@@ -126,6 +129,30 @@ public class RepasoExamen {
             nombres[i] = sc.next();
         }
         System.out.println(Arrays.toString(nombres));
+
+        for(int i = 0; i<nombres.length - 1; i++){
+            for(int j = 0; j<nombres.length - 1 - i; j++){
+                if(nombres[j].compareToIgnoreCase(nombres[j+1]) > 0){
+                    String aux = nombres[j];
+                    nombres[j] = nombres[j+1];
+                    nombres[j+1] = aux;
+                }
+            }
+        }
+        System.out.println(Arrays.toString(nombres));
+    }
+
+    //Ejercicio 4. Busqueda binaria vs Busqueda lineal
+    public static void ejercicio4_6(){
+        int[] v = new int[99];
+
+        for(int i = 0; i< v.length; i++){
+            v[i] = (i + 1) * 3;
+        }
+        System.out.println(Arrays.toString(v));
+    
+        
+
     }
 
 }
