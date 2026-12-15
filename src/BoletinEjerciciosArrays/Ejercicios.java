@@ -38,9 +38,16 @@ public class Ejercicios {
         //ejercicio4_7();
 
         //5.5
-        ejercicio5_5();
+        //ejercicio5_5();
+        
         //5.6
         //ejercicio5_6();
+
+        //6.3
+        //ejercicio6_3();
+
+        //6.4
+        ejercicio6_4();
     }
     //Ejercicio 2.5
     public static void ejercicio2_5(){
@@ -196,8 +203,6 @@ public class Ejercicios {
         System.out.println(Arrays.toString(lista));
         burbujaMejorada(lista);
     }
-
-    
 
     //Ejercicio 3.6
     public static void ejercicio3_6(){
@@ -457,5 +462,256 @@ public class Ejercicios {
 
         System.out.println("Comerciales que han superado los 5.000,00€: " + superan5000);
     }
-}
+
+    //Ejercicio 6.3
+    public static void ejercicio6_3(){
+        Scanner sc = new Scanner(System.in);
+        double[][] temp = new double[4][7];
+
+        double suma = 0;
+        for(int i = 0; i<temp.length; i++){
+            for(int j = 0; j < temp[i].length; j++){
+                double t = (Math.round((5 + Math.random() * 30) * 10.0) / 10.0);
+                temp[i][j] = t;
+                suma += t;
+            }
+
+            System.out.print("Semana " + (i + 1) + ": ");
+            for(int j = 0; j < temp[i].length; j++){
+                System.out.print(temp[i][j] + "\t");
+            }
+
+            double mediaSemana = (double) suma/temp[i].length;
+                System.out.println(); 
+                System.out.println("La media por semana es: "+ mediaSemana);
+                System.out.println();
+            }
+
+
+            String[] diasSem = {"Lunes","Martes","Miercoles","Jueves","Viernes","Sabado","Domingo"};
+            //media de dias
+            for(int i = 0; i<temp.length; i++){
+                double sumaDias = 0;
+                for(int j = 0; j< temp[i].length; j++){
+                    sumaDias+= temp[i][j];
+                }
+                double mediaDias = sumaDias/temp[i].length;
+                System.out.println("La media de todos los "+diasSem[i] +" es: "+ mediaDias);
+            }
+
+
+        System.out.println("Ponga una temperatura: ");
+        double umbral = sc.nextDouble();
+
+        int contadorSup = 0;
+        System.out.println("Días que han superado los " + umbral + " ºC:");
+        for (int i = 0; i < temp.length; i++) {
+            for (int d = 0; d < temp[i].length; d++) {
+                if (temp[i][d] > umbral) {
+                    contadorSup++;
+                    System.out.println("Semana "+(i+1) + ", "+ diasSem[d]+": "+temp[i][d]);
+                }
+            }
+        }
+        System.out.println("Dias que superaron la temperatura: " + contadorSup );
+            
+        }   
+
+    //Ejercicio 6.4
+    public static void ejercicio6_4(){
+        Scanner sc = new Scanner(System.in);
+        
+        final int CAPACIDAD = 50;
+        String[] codigos = new String[CAPACIDAD];
+        String[] nombres = new String[CAPACIDAD];
+        double[] precios = new double[CAPACIDAD];
+        int[] unidades = new int[CAPACIDAD];
+        int ocupados = 0;
+
+        int opcion;
+
+        do {
+            System.out.println("\n=== MENÚ GESTIÓN DE INVENTARIO ===");
+            System.out.println("1. Alta de producto");
+            System.out.println("2. Baja de producto");
+            System.out.println("3. Vender producto");
+            System.out.println("4. Listar ordenado por nombre");
+            System.out.println("5. Avisos de reposición");
+            System.out.println("0. Salir");
+            System.out.print("Elige una opción: ");
+            opcion = sc.nextInt();
+            sc.nextLine();
+
+            switch (opcion) {
+                case 1:
+                    if (ocupados >= CAPACIDAD) {
+                        System.out.println("Error: El inventario está lleno.");
+                        break;
+                    }
+                    System.out.print("Introduce el código del producto: ");
+                    String nuevoCodigo = sc.nextLine().trim();
+
+                    boolean existe = false;
+                    for (int i = 0; i < ocupados; i++) {
+                        if (codigos[i].equalsIgnoreCase(nuevoCodigo)) {
+                            existe = true;
+                            break;
+                        }
+                    }
+
+                    if (existe) {
+                        System.out.println("Error: Ya existe un producto con ese código.");
+                    } else {
+                        codigos[ocupados] = nuevoCodigo;
+                        System.out.print("Introduce el nombre del producto: ");
+                        nombres[ocupados] = sc.nextLine();
+                        System.out.print("Introduce el precio: ");
+                        precios[ocupados] = sc.nextDouble();
+                        System.out.print("Introduce las unidades en stock: ");
+                        unidades[ocupados] = sc.nextInt();
+                        sc.nextLine();
+
+                        ocupados++;
+                        System.out.println("¡Producto añadido con éxito!");
+                    }
+                    break;
+
+                case 2:
+                    if (ocupados == 0) {
+                        System.out.println("No hay productos en el inventario.");
+                        break;
+                    }
+                    System.out.print("Introduce el código del producto a eliminar: ");
+                    String codigoBaja = sc.nextLine().trim();
+                    int indiceEncontrado = -1;
+
+                    for (int i = 0; i < ocupados; i++) {
+                        if (codigos[i].equalsIgnoreCase(codigoBaja)) {
+                            indiceEncontrado = i;
+                            break;
+                        }
+                    }
+
+                    if (indiceEncontrado == -1) {
+                        System.out.println("Error: Producto no encontrado.");
+                    } else {
+                        for (int i = indiceEncontrado; i < ocupados - 1; i++) {
+                            codigos[i] = codigos[i + 1];
+                            nombres[i] = nombres[i + 1];
+                            precios[i] = precios[i + 1];
+                            unidades[i] = unidades[i + 1];
+                        }
+                        codigos[ocupados - 1] = null;
+                        nombres[ocupados - 1] = null;
+                        precios[ocupados - 1] = 0;
+                        unidades[ocupados - 1] = 0;
+                        ocupados--;
+                        System.out.println("¡Producto eliminado correctamente!");
+                    }
+                    break;
+
+                case 3:
+                    if (ocupados == 0) {
+                        System.out.println("No hay productos en el inventario.");
+                        break;
+                    }
+                    System.out.print("Introduce el código del producto a vender: ");
+                    String codigoVenta = sc.nextLine().trim();
+                    int posVenta = -1;
+
+                    for (int i = 0; i < ocupados; i++) {
+                        if (codigos[i].equalsIgnoreCase(codigoVenta)) {
+                            posVenta = i;
+                            break;
+                        }
+                    }
+
+                    if (posVenta == -1) {
+                        System.out.println("Error: Producto no encontrado.");
+                    } else {
+                        System.out.print("Introduce la cantidad a vender: ");
+                        int cantidad = sc.nextInt();
+                        sc.nextLine();
+
+                        if (cantidad <= 0) {
+                            System.out.println("Error: La cantidad debe ser mayor que cero.");
+                        } else if (unidades[posVenta] < cantidad) {
+                            System.out.println("Error: Stock insuficiente. Stock actual: " + unidades[posVenta]);
+                        } else {
+                            unidades[posVenta] -= cantidad;
+                            double importeTotal = cantidad * precios[posVenta];
+                            System.out.printf("¡Venta realizada! Importe total: %.2f €\n", importeTotal);
+                        }
+                    }
+                    break;
+
+                case 4:
+                    if (ocupados == 0) {
+                        System.out.println("El inventario está vacío.");
+                        break;
+                    }
+
+                    for (int i = 0; i < ocupados - 1; i++) {
+                        for (int j = 0; j < ocupados - 1 - i; j++) {
+                            if (nombres[j].compareToIgnoreCase(nombres[j + 1]) > 0) {
+                                String auxNom = nombres[j];
+                                nombres[j] = nombres[j + 1];
+                                nombres[j + 1] = auxNom;
+
+                                String auxCod = codigos[j];
+                                codigos[j] = codigos[j + 1];
+                                codigos[j + 1] = auxCod;
+
+                                double auxPre = precios[j];
+                                precios[j] = precios[j + 1];
+                                precios[j + 1] = auxPre;
+
+                                int auxUni = unidades[j];
+                                unidades[j] = unidades[j + 1];
+                                unidades[j + 1] = auxUni;
+                            }
+                        }
+                    }
+
+                    System.out.println("\n--- LISTADO DE PRODUCTOS (ORDENADOS POR NOMBRE) ---");
+                    System.out.printf("%-10s %-25s %-10s %-10s\n", "CÓDIGO", "NOMBRE", "PRECIO", "UNIDADES");
+                    System.out.println("----------------------------------------------------------");
+                    for (int i = 0; i < ocupados; i++) {
+                        System.out.printf("%-10s %-25s %-9.2f € %-10d\n", codigos[i], nombres[i], precios[i], unidades[i]);
+                    }
+                    break;
+
+                case 5:
+                    if (ocupados == 0) {
+                        System.out.println("El inventario está vacío.");
+                        break;
+                    }
+                    System.out.println("\n--- PRODUCTOS CON STOCK BAJO (< 5 UNIDADES) ---");
+                    int contadorBajos = 0;
+                    System.out.printf("%-10s %-25s %-10s\n", "CÓDIGO", "NOMBRE", "UNIDADES");
+                    System.out.println("--------------------------------------------------");
+                    for (int i = 0; i < ocupados; i++) {
+                        if (unidades[i] < 5) {
+                            System.out.printf("%-10s %-25s %-10d\n", codigos[i], nombres[i], unidades[i]);
+                            contadorBajos++;
+                        }
+                    }
+                    if (contadorBajos == 0) {
+                        System.out.println("No hay productos que necesiten reposición.");
+                    }
+                    break;
+
+                case 0:
+                    System.out.println("Saliendo del inventario...");
+                    break;
+
+                default:
+                    System.out.println("Opción no válida.");
+            }
+        } while (opcion != 0);
+
+        sc.close();
+    }
+    }
+
 
