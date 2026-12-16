@@ -20,7 +20,10 @@ public class RepasoExamen {
         //ejercicio4_5();
 
         //4.6
-        ejercicio4_6();
+        //ejercicio4_6();
+
+        //B.2
+        ejercicioB_2();
     }
 
     //Ejercicio 4.1 BURBUJA PASO A PASO
@@ -150,9 +153,55 @@ public class RepasoExamen {
             v[i] = (i + 1) * 3;
         }
         System.out.println(Arrays.toString(v));
-    
-        
-
     }
 
+    public static void ejercicioB_2(){
+        Scanner sc = new Scanner(System.in);
+        String[] paises = {"Alemania", "Austria", "Bélgica", "Espana", "Francia", "Grecia", 
+        "Irlanda", "Italia", "Portugal", "Suecia"}; 
+        String[] capitales = {"Berlín", "Viena", "Bruselas", "Madrid", "París", "Atenas", 
+        "Dublín", "Roma", "Lisboa", "Estocolmo"}; 
+
+        boolean salir = false;
+        int paisE = 0;
+        int paisN = 0;
+        while(!salir){
+            
+            System.out.println("Ingrese un pais(fin para acabar):");
+            String pais = sc.next();
+            if(pais.equals("fin")){
+                salir = true;
+            }else{
+                int izq = 0;
+                int der = paises.length - 1;
+                
+                boolean encontrado = false;
+                while(izq<=der && !encontrado){
+                    int medio = (izq + der) /2;
+                    int comprobacion = paises[medio].compareTo(pais);
+
+                    if(comprobacion == 0){
+                        encontrado = true;
+                        System.out.println("La capital de "+paises[medio] + " es "+ capitales[medio]);
+                        paisE++;
+                    }else if(comprobacion < 0){
+                        izq = medio + 1;
+                    }else if(comprobacion > 0){
+                        der = medio - 1;
+                    }
+                }
+
+                if(!encontrado){
+                    System.out.println("No se ha encontrao el pais " + pais);
+                    paisN++;
+                }
+            }
+        }
+        System.out.println("Se han encontrado "+ paisE + " pais/es "+ " y no se ha/n encontrado "+ paisN);
+    }
+
+    //Ejercicio B.3
+    public static void ejercicioB_3(){
+   
+    }
 }
