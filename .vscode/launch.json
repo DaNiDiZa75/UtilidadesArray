@@ -1,0 +1,91 @@
+{
+    // Use IntelliSense para saber los atributos posibles.
+    // Mantenga el puntero para ver las descripciones de los existentes atributos.
+    // Para más información, visite: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Current File",
+            "request": "launch",
+            "mainClass": "${file}"
+        },
+        {
+            "type": "java",
+            "name": "Ejercicios",
+            "request": "launch",
+            "mainClass": "BoletinEjerciciosArrays.Ejercicios",
+            "projectName": "UtilidadesArrays_cc0bb66e"
+        },
+        {
+            "type": "java",
+            "name": "ClassArrayList",
+            "request": "launch",
+            "mainClass": "ClassArrayList",
+            "projectName": "UtilidadesArrays_cc0bb66e"
+        },
+        {
+            "type": "java",
+            "name": "CopiasArray",
+            "request": "launch",
+            "mainClass": "CopiasArray",
+            "projectName": "UtilidadesArrays_cc0bb66e"
+        },
+        {
+            "type": "java",
+            "name": "Ejer6_1Arrays",
+            "request": "launch",
+            "mainClass": "Ejer6_1Arrays",
+            "projectName": "UtilidadesArrays_cc0bb66e"
+        },
+        {
+            "type": "java",
+            "name": "BusquedaBinaria",
+            "request": "launch",
+            "mainClass": "MetodosProyecto.BusquedaBinaria",
+            "projectName": "UtilidadesArrays_cc0bb66e"
+        },
+        {
+            "type": "java",
+            "name": "Busquedas",
+            "request": "launch",
+            "mainClass": "MetodosProyecto.Busquedas",
+            "projectName": "UtilidadesArrays_cc0bb66e"
+        },
+        {
+            "type": "java",
+            "name": "Metodos",
+            "request": "launch",
+            "mainClass": "MetodosProyecto.Metodos",
+            "projectName": "UtilidadesArrays_cc0bb66e"
+        },
+        {
+            "type": "java",
+            "name": "PrimerosMetodos",
+            "request": "launch",
+            "mainClass": "MetodosProyecto.PrimerosMetodos",
+            "projectName": "UtilidadesArrays_cc0bb66e"
+        },
+        {
+            "type": "java",
+            "name": "UtilidadesArray",
+            "request": "launch",
+            "mainClass": "MetodosProyecto.UtilidadesArray",
+            "projectName": "UtilidadesArrays_cc0bb66e"
+        },
+        {
+            "type": "java",
+            "name": "RepasoExamen",
+            "request": "launch",
+            "mainClass": "RepasoExamen",
+            "projectName": "UtilidadesArrays_cc0bb66e"
+        },
+        {
+            "type": "java",
+            "name": "Bloque1",
+            "request": "launch",
+            "mainClass": "RepasoExamenFinal.Bloque1",
+            "projectName": "UtilidadesArrays_cc0bb66e"
+        }
+    ]
+}

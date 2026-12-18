@@ -53,7 +53,7 @@ public class Ejercicios {
         //ejercicio6_4();
 
         //6.4 clase
-        ejercicio6_4Clase();
+        //ejercicio6_4Clase();
 >>>>>>> b6d40e28b8647ed9a9fe6ed68234986bcdaae239
     }
     //Ejercicio 2.5
